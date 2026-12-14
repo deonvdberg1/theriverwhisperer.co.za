@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The River Whisperer — Private Kowie River Cruises, Port Alfred</title>
+  <meta name="description" content="Experience the Kowie River with The River Whisperer. Private, tailor-made river cruises in Port Alfred, Eastern Cape. Book your sunset, morning, or celebration cruise today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════ *
+     *  RESET & BASE                                 *
+     * ═══════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      font-family: 'Raleway', sans-serif;
+      color: #2c2c2c;
+      background: #fcfaf7;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+    .container-narrow { max-width: 900px; margin: 0 auto; padding: 0 28px; }
+
+    /* ═══════════════════════════════════════════════ *
+     *  TYPOGRAPHY                                   *
+     * ═══════════════════════════════════════════════ */
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; color: #1a2e3a; }
+    h2 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      text-align: center;
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+    .section-label {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #b8956a;
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      text-align: center;
+      color: #6b6b6b;
+      max-width: 600px;
+      margin: 0 auto 56px;
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════════════════════ *
+     *  NAVIGATION                                   *
+     * ═══════════════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 28px;
+      transition: background 0.4s, box-shadow 0.4s, height 0.4s;
+      height: 80px;
+      display: flex; align-items: center;
+    }
+    nav.scrolled {
+      background: rgba(252,250,247,0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+      height: 70px;
+    }
+    nav .container {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; max-width: 1200px; margin: 0 auto;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fcfaf7;
+      letter-spacing: 0.3px;
+      transition: color 0.4s;
+    }
+    nav.scrolled .nav-brand { color: #1a2e3a; }
+    .nav-brand span { color: #d4b08a; }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(252,250,247,0.8);
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1.5px;
+      background: #d4b08a;
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: #fcfaf7; }
+    .nav-links a:hover::after { width: 100%; }
+    nav.scrolled .nav-links a { color: #4a4a4a; }
+    nav.scrolled .nav-links a:hover { color: #1a2e3a; }
+    .nav-cta {
+      background: #d4b08a; color: #1a2e3a !important;
+      padding: 10px 24px; border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: #c49e74 !important; transform: translateY(-1px); }
+    .nav-cta::after { display: none !important; }
+    nav.scrolled .nav-cta { color: #1a2e3a !important; }
+
+    .mobile-toggle {
+      display: none; background: none; border: none; cursor: pointer;
+      padding: 4px; z-index: 1001;
+    }
+    .mobile-toggle span {
+      display: block; width: 28px; height: 2px;
+      background: #fcfaf7; border-radius: 2px;
+      transition: all 0.3s;
+      margin: 6px 0;
+    }
+    nav.scrolled .mobile-toggle span { background: #1a2e3a; }
+    .mobile-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+    .mobile-toggle.active span:nth-child(2) { opacity: 0; }
+    .mobile-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+    /* ═══════════════════════════════════════════════ *
+     *  HERO                                          *
+     * ═══════════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: #1a2e3a;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('images/hero.jpg') center 30%/cover no-repeat;
+      filter: brightness(0.45) saturate(1.1);
+      transform: scale(1.05);
+      transition: transform 0.1s linear;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(26,46,58,0.3) 0%,
+        rgba(26,46,58,0.5) 50%,
+        rgba(26,46,58,0.8) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; color: #fcfaf7;
+      padding: 0 28px; max-width: 820px;
+    }
+    .hero-logo {
+      max-width: 320px; margin: 0 auto 6px;
+      opacity: 0; animation: fadeUp 1s 0.3s forwards;
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 6px 32px rgba(0,0,0,0.2);
+    }
+    .hero-logo img { width: 100%; }
+    .hero-tel {
+      display: block; text-align: center;
+      color: #fcfaf7; font-weight: 600;
+      letter-spacing: 1px; font-size: 1.05rem;
+      margin: 0 auto 42px; text-decoration: none;
+      opacity: 0; animation: fadeUp 1s 0.45s forwards;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      color: #fcfaf7;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      opacity: 0; animation: fadeUp 1s 0.5s forwards;
+    }
+    .hero h1 em { font-style: italic; color: #d4b08a; font-weight: 400; }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      opacity: 0.85;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+      opacity: 0; animation: fadeUp 1s 0.7s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 1s 0.9s forwards;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      z-index: 2;
+      opacity: 0; animation: fadeUp 1s 1.2s forwards;
+    }
+    .hero-scroll a {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(252,250,247,0.5);
+      font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .hero-scroll a:hover { color: #fcfaf7; }
+    .scroll-arrow {
+      width: 20px; height: 30px;
+      border: 2px solid rgba(252,250,247,0.4);
+      border-radius: 10px;
+      position: relative;
+    }
+    .scroll-arrow::after {
+      content: '';
+      position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+      width: 2px; height: 8px;
+      background: #fcfaf7;
+      border-radius: 1px;
+      animation: scrollBounce 2s infinite;
+    }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-in { opacity: 0; transition: opacity 0.8s ease; }
+    .fade-in.visible { opacity: 1; }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ═══════════════════════════════════════════════ *
+     *  BUTTONS                                       *
+     * ═══════════════════════════════════════════════ */
+    .btn {
+      display: inline-block;
+      padding: 14px 34px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border: none; cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-gold { background: #d4b08a; color: #1a2e3a; }
+    .btn-gold:hover { background: #c49e74; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,176,138,0.25); }
+    .btn-outline-light { background: transparent; color: #fcfaf7; border: 2px solid rgba(252,250,247,0.35); }
+    .btn-outline-light:hover { border-color: #fcfaf7; background: rgba(252,250,247,0.08); }
+    .btn-whatsapp { background: #25D366; color: #fff; }
+    .btn-whatsapp:hover { background: #1da851; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37,211,102,0.25); }
+    .btn-gold-border { background: transparent; color: #1a2e3a; border: 2px solid #d4b08a; }
+    .btn-gold-border:hover { background: #d4b08a; color: #fff; }
+
+    /* ═══════════════════════════════════════════════ *
+     *  SECTIONS                                      *
+     * ═══════════════════════════════════════════════ */
+    section { padding: 110px 0; }
+    .section-alt { background: #fcfaf7; }
+    .section-white { background: #fff; }
+
+    /* ═══════════════════════════════════════════════ *
+     *  ABOUT                                         *
+     * ═══════════════════════════════════════════════ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-image {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-image::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(26,46,58,0.3));
+      z-index: 1;
+    }
+    .about-image img { width: 100%; height: 480px; object-fit: cover; }
+    .about-text h3 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      margin-bottom: 20px;
+      color: #1a2e3a;
+    }
+    .about-text p {
+      margin-bottom: 18px;
+      color: #5a5a5a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+    .about-text .highlight { color: #b8956a; font-weight: 600; }
+    .about-text .host-signature {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid #eee;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .host-signature .host-avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d4b08a, #b8956a);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 1.2rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .host-signature .host-info { font-size: 0.9rem; }
+    .host-signature .host-info strong { display: block; color: #1a2e3a; }
+    .host-signature .host-info span { color: #888; font-size: 0.85rem; }
+
+    /* ═══════════════════════════════════════════════ *
+     *  SERVICES / ICON STRIP                        *
+     * ═══════════════════════════════════════════════ */
+    .icon-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+    }
+    .icon-item {
+      text-align: center;
+      padding: 32px 16px;
+    }
+    .icon-item .icon-fig { font-size: 2.2rem; margin-bottom: 14px; }
+    .icon-item h4 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1a2e3a;
+      margin-bottom: 6px;
+    }
+    .icon-item p { font-size: 0.82rem; color: #888; line-height: 1.5; }
+
+    /* ═══════════════════════════════════════════════ *
+     *  CRUISE CARDS                                  *
+     * ═══════════════════════════════════════════════ */
+    .cruises-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .cruise-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+      border: 1px solid #f0ece6;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .cruise-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.08); }
+    .cruise-card .card-img {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+    .cruise-card .card-img.card-img-portrait {
+      height: auto;
+      aspect-ratio: 3 / 4;
+    }
+    .cruise-card .card-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.2));
+    }
+    .cruise-card .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .cruise-card:hover .card-img img { transform: scale(1.06); }
+    .cruise-card .card-badge {
+      position: absolute; top: 16px; left: 16px; z-index: 2;
+      background: #d4b08a; color: #1a2e3a;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 14px; border-radius: 20px;
+    }
+    .cruise-card .card-body { padding: 30px; }
+    .cruise-card .card-body h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      color: #1a2e3a;
+    }
+    .cruise-card .card-body .desc {
+      color: #666;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+    .cruise-card .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .cruise-card .meta-item {
+      background: #f6f2ec;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #5a5a5a;
+    }
+    .cruise-card .pricing {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 18px; border-top: 1px solid #f0ece6;
+    }
+    .cruise-card .price {
+      font-size: 1.1rem; font-weight: 700; color: #b8956a;
+    }
+    .cruise-card .price small {
+      font-size: 0.75rem; font-weight: 400; color: #999;
+    }
+    .cruise-card .book-link {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px;
+      color: #1a2e3a;
+      transition: color 0.2s;
+    }
+    .cruise-card .book-link:hover { color: #b8956a; }
+
+    /* ═══════════════════════════════════════════════ *
+     *  GALLERY                                       *
+     * ═══════════════════════════════════════════════ */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 12px;
+    }
+    .gallery-grid .g-item { overflow: hidden; border-radius: 8px; position: relative; }
+    .gallery-grid .g-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-grid .g-item:nth-child(2) { grid-column: span 2; }
+    .gallery-grid .g-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .gallery-grid .g-item:hover img { transform: scale(1.05); }
+    .gallery-grid .g-item.tall { height: 100%; min-height: 220px; }
+
+    /* ═══════════════════════════════════════════════ *
+     *  VIDEO                                         *
+     * ═══════════════════════════════════════════════ */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ═══════════════════════════════════════════════ *
+     *  TESTIMONIALS                                  *
+     * ═══════════════════════════════════════════════ */
+    .testimonial-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 40px 36px;
+      border: 1px solid #f0ece6;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .testimonial-card .stars { color: #d4b08a; font-size: 1.1rem; margin-bottom: 16px; }
+    .testimonial-card blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #4a4a4a;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .testimonial-card .attribution { font-size: 0.85rem; color: #888; }
+    .testimonial-card .attribution strong { color: #1a2e3a; display: block; margin-bottom: 2px; }
+
+    /* ═══════════════════════════════════════════════ *
+     *  CTA / BOOKING                                 *
+     * ═══════════════════════════════════════════════ */
+    .cta-section {
+      position: relative;
+      background: #1a2e3a;
+      color: #fcfaf7;
+      text-align: center;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('images/sunset1.jpg') center/cover no-repeat;
+      opacity: 0.1;
+    }
+    .cta-section h2 { color: #fcfaf7; }
+    .cta-section .section-desc { color: rgba(252,250,247,0.7); }
+    .cta-block {
+      position: relative; z-index: 2;
+      max-width: 560px; margin: 0 auto;
+    }
+    .cta-block .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 40px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .cta-block .btn-whatsapp svg { width: 22px; height: 22px; flex-shrink: 0; fill: currentColor; }
+    .cta-block .phone-note {
+      font-size: 0.9rem; color: rgba(252,250,247,0.5);
+    }
+
+    /* ── Floating WhatsApp ──────────────────────────── */
+    .float-whatsapp {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .float-whatsapp:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.45); }
+    .float-whatsapp svg { width: 24px; height: 24px; fill: #fff; }
+
+    /* ═══════════════════════════════════════════════ *
+     *  FOOTER                                        *
+     * ═══════════════════════════════════════════════ */
+    footer {
+      background: #15222a;
+      color: rgba(255,255,255,0.5);
+      padding: 48px 0 36px;
+      font-size: 0.85rem;
+    }
+    footer .container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    footer .brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #d4b08a; margin-bottom: 8px; }
+    footer p { margin-bottom: 4px; line-height: 1.6; }
+    footer .footer-right { text-align: right; }
+    footer .footer-right a { color: rgba(255,255,255,0.5); transition: color 0.2s; }
+    footer .footer-right a:hover { color: #d4b08a; }
+    footer .copyright {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-top: 28px;
+      font-size: 0.78rem;
+    }
+
+    /* ═══════════════════════════════════════════════ *
+     *  RESPONSIVE                                    *
+     * ═══════════════════════════════════════════════ */
+    @media (max-width: 968px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-grid .about-image { order: -1; }
+      .about-image img { height: 350px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid .g-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+      .gallery-grid .g-item:nth-child(2) { grid-column: span 2; }
+    }
+    @media (max-width: 768px) {
+      .hero-tel { font-size: 0.95rem; margin-bottom: 34px; }
+      .nav-links {
+        position: fixed; top: 0; right: -100%; width: 280px; height: 100vh;
+        background: #fcfaf7; flex-direction: column;
+        padding: 100px 40px 40px; gap: 24px;
+        transition: right 0.35s ease; box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+        align-items: flex-start;
+      }
+      .nav-links.open { right: 0; }
+      .nav-links a { color: #4a4a4a !important; font-size: 1rem; }
+      .mobile-toggle { display: block; }
+      section { padding: 80px 0; }
+      footer .container { grid-template-columns: 1fr; text-align: center; }
+      footer .footer-right { text-align: center; }
+      .icon-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; align-items: center; }
+      .cruises-grid { grid-template-columns: 1fr; }
+      .icon-strip { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-grid .g-item:nth-child(1) { grid-column: span 1; }
+      .gallery-grid .g-item:nth-child(2) { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ Navigation ═══ -->
+  <nav id="navbar">
+    <div class="container">
+      <a href="#" class="nav-brand">The River <span>Whisperer</span></a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#cruises" onclick="closeMenu()">Cruises</a></li>
+        <li><a href="#gallery" onclick="closeMenu()">Gallery</a></li>
+        <li><a href="calendar.html" onclick="closeMenu()">Weather</a></li>
+        <li><a href="schedule.html" onclick="closeMenu()">Schedule</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══ Hero ═══ -->
+  <section class="hero" id="home">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-logo">
+        <img src="uploads/20261019/The_River_Whisperer_Nautical_Emblem_1792400871755.png" alt="The River Whisperer">
+      </div>
+      <a class="hero-tel" href="tel:+27637321679">063 732 1679</a>
+      <h1>Private River Cruises on the<br><em>Awesome Kowie River</em></h1>
+      <p>Slow down, reconnect, and truly enjoy the moment. Experience the Eastern Cape's hidden gem with a private, tailor-made cruise hosted by Deon and Susan.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/27637321679?text=Hi%20I%20would%20like%20to%20book%20a%20River%20Whisperer%20cruise" target="_blank" class="btn btn-outline-light">&#128172; Book on WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <a href="#about">
+        <span>Scroll</span>
+        <div class="scroll-arrow"></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ About ═══ -->
+  <section id="about">
+    <div class="container">
+      <p class="section-label">About</p>
+      <h2>The River Whisperer Experience</h2>
+      <p class="section-desc">Discover the Kowie River like never before — private, personal, and unforgettable.</p>
+      <div class="about-grid">
+        <div class="about-text fade-up">
+          <h3>Your Private River Escape</h3>
+          <p>
+            The River Whisperer offers a private river cruise experience on the awesome Kowie River in Port Alfred — a chance to slow down, reconnect, and truly enjoy the moment.
+          </p>
+          <p>
+            Hosted by <span class="highlight">Deon and Susan</span>, every cruise is personal, relaxed, and professionally run, with your comfort and safety always a priority.
+          </p>
+          <p>
+            Unlike crowded tour boats, we do not fill the boat with strangers. Each cruise is <span class="highlight">privately arranged</span> for you — just you and your party. Enjoy quality time with family, friends, or loved ones in a peaceful, relaxed setting.
+          </p>
+          <p>
+            Whether you're celebrating something special or simply enjoying time together on the water, The River Whisperer is about <span class="highlight">privacy, connection, and unforgettable moments</span>.
+          </p>
+          <div class="host-signature">
+            <div class="host-avatar">D&amp;S</div>
+            <div class="host-info">
+              <strong>Deon &amp; Susan</strong>
+              <span>Your hosts &amp; licensed skippers</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-image fade-up">
+          <img src="images/river3.jpeg" alt="Kowie River scenery">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Video ═══ -->
+  <section class="section-white" id="video">
+    <div class="container">
+      <p class="section-label">Watch</p>
+      <h2>Capture the Moment, Effortlessly</h2>
+      <p class="section-desc">See what it feels like to drift along the Kowie River with The River Whisperer</p>
+      <div class="video-wrap fade-up">
+        <iframe src="https://www.youtube.com/embed/lB8TUdIYiDc" title="TRW Promo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Icon Strip / Services ═══ -->
+  <section class="section-white" id="services">
+    <div class="container">
+      <p class="section-label">The Experience</p>
+      <h2>What to Expect</h2>
+      <p class="section-desc">Every detail is designed for your comfort and enjoyment</p>
+      <div class="icon-strip">
+        <div class="icon-item fade-up"><div class="icon-fig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:40px;height:40px;"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M12 3v6"/></svg></div><h4>Private Charter</h4><p>Your cruise, your party — no strangers</p></div>
+        <div class="icon-item fade-up"><div class="icon-fig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:40px;height:40px;"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M14 19v-2a3 3 0 0 0-3-3"/></svg></div><h4>Licensed Skipper</h4><p>Experienced and safety-focused</p></div>
+        <div class="icon-item fade-up"><div class="icon-fig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:40px;height:40px;display:inline-block;vertical-align:middle;"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M12 3v6"/></svg></div><h4>Luxury Barge</h4><p>Up to 10 guests (8 comfortable)</p></div>
+        <div class="icon-item fade-up"><div class="icon-fig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:40px;height:40px;display:inline-block;vertical-align:middle;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z "/><path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></div><h4>Port Alfred Harbour</h4><p>Safe parking near the jetty</p></div>
+        <div class="icon-item fade-up"><div class="icon-fig">⚠️</div><h4>Your Safety Matters</h4><p>All trips conducted safely | Cruise at own risk</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Cruises ═══ -->
+  <section id="cruises">
+    <div class="container">
+      <p class="section-label">Our Cruises</p>
+      <h2>Signature Experiences</h2>
+      <p class="section-desc">Every River Whisperer journey has its perfect time. Cruise times are arranged in advance according to the season and weather, allowing us to choose the best conditions for an awesome and memorable experience on the Kowie River.</p>
+      <div class="cruises-grid">
+
+        <!-- Sunset -->
+        <div class="cruise-card fade-up">
+          <div class="card-img">
+            <span class="card-badge">Most Popular</span>
+            <img src="images/river1.png" alt="Sunset Passage cruise" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>Sunset Passage</h3>
+            <p class="desc">
+              Our most sought-after cruise. As the afternoon light softens, the Kowie River transforms into a ribbon of gold and copper. Drift along as the sky shifts through amber, rose, and violet. Bring snacks and a sundowner drink.
+            </p>
+            <div class="meta">
+              <span class="meta-item">⏱ 1 Hour</span>
+            </div>
+            <div class="pricing">
+              <span class="price">1 Hour · R290 <small>pp</small><br>1½ Hours · R340 <small>pp</small></span>
+              <a href="https://wa.me/27637321679?text=Hi%20I%20would%20like%20to%20book%20the%20Sunset%20Passage%20cruise" target="_blank" class="book-link">Book Now →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Morning -->
+        <div class="cruise-card fade-up">
+          <div class="card-img">
+            <span class="card-badge">Scenic</span>
+            <img src="images/river2.jpeg" alt="Good Morning Kowie cruise" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>Good Morning Kowie</h3>
+            <p class="desc">
+              Step aboard for a peaceful morning drift along the Kowie River. Watch the Eastern Cape wake up — herons glide overhead, kingfishers dart between the reeds, and the river shimmers in the early light. Bring your own refreshments.
+            </p>
+            <div class="meta">
+              <span class="meta-item">⏱ 1 Hour</span>
+            </div>
+            <div class="pricing">
+              <span class="price">1 Hour · R290 <small>pp</small><br>1½ Hours · R340 <small>pp</small></span>
+              <a href="https://wa.me/27637321679?text=Hi%20I%20would%20like%20to%20book%20the%20Good%20Morning%20Kowie%20cruise" target="_blank" class="book-link">Book Now →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Afternoon -->
+        <div class="cruise-card fade-up">
+          <div class="card-img card-img-portrait">
+            <span class="card-badge">Explorer</span>
+            <img src="images/sunset1.jpg" alt="Afternoon Exploration cruise" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>Afternoon Exploration</h3>
+            <p class="desc">
+              Explore one of the Eastern Cape's hidden treasures. Cruise upstream past mangroves, sandbanks, and unspoiled riverbanks — places accessible only by water. Perfect for couples, families, and nature lovers.
+            </p>
+            <div class="meta">
+              <span class="meta-item">⏱ 1 Hour</span>
+            </div>
+            <div class="pricing">
+              <span class="price">1 Hour · R290 <small>pp</small><br>1½ Hours · R340 <small>pp</small></span>
+              <a href="https://wa.me/27637321679?text=Hi%20I%20would%20like%20to%20book%20the%20Afternoon%20Exploration%20cruise" target="_blank" class="book-link">Book Now →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Celebration -->
+        <div class="cruise-card fade-up">
+          <div class="card-img">
+            <span class="card-badge">Custom</span>
+            <img src="images/sunset2.jpg" alt="Celebration Cruise" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>Celebration Cruise</h3>
+            <p class="desc">
+              Celebrate life's special moments on the water. Perfect for birthdays, anniversaries, corporate outings, birdwatching, eco cruises, or photography trips. Tailored just for you.
+            </p>
+            <div class="meta">
+              <span class="meta-item">⏱ 2 Hours</span>
+              <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:middle;display:inline-block;"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 4h18a0 0 0 0 1 0 0v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a0 0 0 0 1 0 0z"/><path d="M3 10h18"/></svg> Pre-arranged Time</span>
+            </div>
+            <div class="pricing">
+              <span class="price">R2,000 <small>per boat</small></span>
+              <a href="https://wa.me/27637321679?text=Hi%20I%20would%20like%20to%20book%20a%20Celebration%20Cruise" target="_blank" class="book-link">Enquire Now →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capture the Moment add-on -->
+        <div class="cruise-card fade-up" style="border:2px dashed #d4b08a;background:#fefcf9;">
+          <div class="card-body">
+            <div style="text-align:center;margin-bottom:8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:36px;height:36px;display:inline-block;vertical-align:middle;"><path d="M23 7l-7 5 7 5V7z"/><path d="M14 5H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg></div>
+            <h3 style="text-align:center;">Capture the Moment – Effortlessly!</h3>
+            <p class="desc" style="text-align:center;">
+              Every River Whisper cruise can be turned into an awesome, professionally edited video filled with your special moments and photos.
+            </p>
+            <p class="desc" style="text-align:center;">
+              For just an additional <strong>R200</strong>, we&#39;ll create a keepsake you can cherish and share — without you having to spend any time or effort on editing.
+            </p>
+            <p class="desc" style="text-align:center;font-style:italic;color:#888;">
+              Sit back, relax, and let us turn your memories into something unforgettable.
+            </p>
+            <div class="pricing" style="justify-content:center;">
+              <span class="price" style="text-align:center;">+R200 <small>per cruise</small></span>
+            </div>
+            <div style="text-align:center;margin-top:12px;">
+              <a href="https://wa.me/27637321679?text=Hi%20I%20would%20like%20to%20add%20the%20Capture%20the%20Moment%20video%20to%20my%20cruise" target="_blank" class="book-link">Add to My Cruise →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Testimonials ═══ -->
+  <section class="section-white" id="reviews">
+    <div class="container-narrow">
+      <p class="section-label">Guest Reviews</p>
+      <h2>What Our Guests Say</h2>
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <blockquote>
+          "An absolutely magical experience on the Kowie River. Deon and Susan made us feel so welcome. The sunset cruise was breathtaking — we'll definitely be back."
+        </blockquote>
+        <div class="attribution">
+          <strong>— Sarah &amp; Mark</strong>
+          Port Alfred
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:32px;">
+        <a href="https://share.google/Q8RD5bBbvrJacS48F" target="_blank" rel="noopener"
+           style="display:inline-block;background:#1a2e3a;color:#fcfaf7;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem;transition:background 0.2s;"
+           onmouseenter="this.style.background='#b8956a'"
+           onmouseleave="this.style.background='#1a2e3a'">
+          ⭐ See All Google Reviews →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Gallery ═══ -->
+  <section id="gallery">
+    <div class="container">
+      <p class="section-label">Gallery</p>
+      <h2>Moments on the River</h2>
+      <p class="section-desc">A glimpse into the beauty of the Kowie River experience</p>
+      <div class="gallery-grid">
+        <div class="g-item fade-up"><img src="images/river4.jpg" alt="Kowie River view" loading="lazy"></div>
+        <div class="g-item fade-up tall"><img src="images/river3.jpeg" alt="Sunset on the water" loading="lazy"></div>
+        <div class="g-item fade-up"><img src="images/river2.jpeg" alt="Morning on the Kowie" loading="lazy"></div>
+        <div class="g-item fade-up"><img src="images/sunset1.jpg" alt="Golden hour on the river" loading="lazy"></div>
+        <div class="g-item fade-up"><img src="images/river1.png" alt="River exploration" loading="lazy"></div>
+        <div class="g-item fade-up"><img src="images/sunset2.jpg" alt="Evening cruise" loading="lazy"></div>
+        <div class="g-item fade-up"><img src="images/hero.jpg" alt="Kowie River scenic" loading="lazy"></div>
+        <div class="g-item fade-up"><img src="uploads/20260702/IMG_5622_1783016074285.JPG" alt="River moment" loading="lazy"></div>
+        <div class="g-item fade-up"><img src="uploads/20260912/IMG_6116_1789190464513.jpeg" alt="Kowie River moment" loading="lazy"></div>
+        <div class="g-item fade-up"><img src="uploads/20260912/IMG_6121_1789190464484.jpeg" alt="Kowie River moment" loading="lazy"></div>
+        <div class="g-item fade-up"><img src="uploads/20260917/IMG_8915_1789664948738.JPG" alt="Kowie River moment" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA / Booking ═══ -->
+  <section id="book" class="cta-section">
+    <div class="container">
+      <div class="cta-block fade-up">
+        <p class="section-label" style="color:rgba(252,250,247,0.5);">Book Now</p>
+        <h2>Ready to Cruise?</h2>
+        <p class="section-desc" style="margin-bottom:36px;">
+          Send us a WhatsApp message and we'll arrange your private cruise — from date and time to any special requests. We'll take care of the rest.
+        </p>
+        <a href="https://wa.me/27637321679?text=Hi%20I%20would%20like%20to%20book%20a%20River%20Whisperer%20cruise" target="_blank" class="btn-whatsapp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Book Your Cruise on WhatsApp
+        </a>
+        <p class="phone-note">&#128222; +27 63 732 1679</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Floating WhatsApp ═══ -->
+  <a href="https://wa.me/27637321679?text=Hi%20I%20would%20like%20to%20book%20a%20River%20Whisperer%20cruise" target="_blank" class="float-whatsapp" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- ═══ Footer ═══ -->
+  <footer>
+    <div class="container">
+      <div>
+        <div class="brand">The River Whisperer</div>
+        <p>Private river cruises on the Kowie River</p>
+        <p>Port Alfred, Eastern Cape, South Africa</p>
+        <p style="margin-top:12px;">&#128222; <a href="https://wa.me/27637321679" style="color:rgba(255,255,255,0.5);text-decoration:underline;">+27 63 732 1679</a></p>
+      </div>
+      <div class="footer-right">
+        <p style="margin-bottom:12px;font-weight:600;color:rgba(255,255,255,0.3);letter-spacing:2px;text-transform:uppercase;font-size:0.75rem;">Quick Links</p>
+        <p><a href="#about">About</a></p>
+        <p><a href="#cruises">Cruises</a></p>
+        <p><a href="#gallery">Gallery</a></p>
+        <p><a href="schedule.html">Weekly Schedule</a></p>
+        <p><a href="#book">Book Now</a></p>
+      </div>
+      <div class="copyright">&copy; 2026 The River Whisperer. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- ═══ Scripts ═══ -->
+  <script>
+    // ── Nav scroll ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Mobile menu ──
+    const toggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+    function closeMenu() {
+      toggle.classList.remove('active');
+      navLinks.classList.remove('open');
+    }
+
+    // ── Hero parallax ──
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight) {
+        heroBg.style.transform = `scale(1.05) translateY(${y * 0.15}px)`;
+      }
+    });
+
+    // ── Scroll reveal (Intersection Observer) ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ── Smooth anchor scroll offset ──
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 70;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+  </script>
+  <!-- ═══ Background Music ═══ -->
+  <audio id="rw-bg-music" loop preload="auto"
+    src="uploads/20260702/1__TRW_Song_1783015038617.mp3">
+  </audio>
+  <button id="rw-music-btn" title="Toggle background music"
+    style="position:fixed;bottom:24px;right:24px;z-index:9997;width:48px;height:48px;border-radius:50%;background:#1a2e3a;color:#fcfaf7;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,0.15);font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;opacity:0.7;"
+    onmouseenter="this.style.opacity='1';this.style.transform='scale(1.1)'"
+    onmouseleave="this.style.opacity='0.7';this.style.transform='scale(1)'">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M9 18V5l12-2v13"/><path d="M6 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/><path d="M18 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
+  </button>
+  <style>
+    @keyframes rw-pulse { 0%{box-shadow:0 0 0 0 rgba(26,46,58,0.5)} 70%{box-shadow:0 0 0 12px rgba(26,46,58,0)} 100%{box-shadow:0 0 0 0 rgba(26,46,58,0)} }
+    #rw-music-btn.playing { animation:rw-pulse 2s infinite; opacity:1 !important; }
+  </style>
+  <script>
+    (function(){
+      var audio=document.getElementById('rw-bg-music');
+      var btn=document.getElementById('rw-music-btn');
+      var started=false;
+      function toggle(){
+        if(!started){
+          audio.play().then(function(){
+            started=true;
+            btn.classList.add('playing');
+            btn.title='Pause background music';
+          }).catch(function(){
+            // Browser blocked autoplay on user gesture - btn click counts
+            // Actually this IS a user gesture, but try anyway
+            started=true;
+            btn.classList.add('playing');
+            btn.title='Pause background music';
+          });
+        } else {
+          if(audio.paused){
+            audio.play();
+            btn.classList.add('playing');
+            btn.title='Pause background music';
+          } else {
+            audio.pause();
+            btn.classList.remove('playing');
+            btn.title='Play background music';
+          }
+        }
+      }
+      btn.onclick=toggle;
+      // Try to autoplay immediately (may be blocked by browser)
+      audio.play().then(function(){
+        started=true;
+        btn.classList.add('playing');
+        btn.title='Pause background music';
+      }).catch(function(){
+        // Autoplay blocked - user clicks the button to start
+      });
+    })();
+  </script>
+</body>
+</html>

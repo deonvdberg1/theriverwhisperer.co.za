@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather &amp; Book — The River Whisperer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: #f4f2ef;
+      color: #2c2c2c;
+      min-height: 100vh;
+    }
+    nav {
+      background: #1a2e3a; color: #fcfaf7;
+      padding: 0 28px; height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #fcfaf7; text-decoration: none; }
+    .nav-brand span { color: #d4b08a; }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a { color: rgba(252,250,247,0.8); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: #fcfaf7; }
+    .container { max-width: 1300px; margin: 0 auto; padding: 24px 20px; }
+
+    .page-header { margin-bottom: 20px; }
+    .page-header h1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #1a2e3a; }
+    .page-header .sub { color: #888; font-size: 0.9rem; margin-top: 4px; }
+    .page-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+    .page-actions .refresh-btn {
+      background: none; border: 1px solid #ddd; border-radius: 6px;
+      padding: 8px 16px; cursor: pointer; font-size: 0.8rem; color: #666;
+      transition: all 0.2s; font-family: 'Raleway', sans-serif;
+    }
+    .page-actions .refresh-btn:hover { border-color: #b8956a; color: #b8956a; }
+    .page-actions .legend { display: flex; gap: 14px; font-size: 0.72rem; color: #888; flex-wrap: wrap; }
+    .page-actions .legend-item { display: flex; align-items: center; gap: 4px; }
+    .last-updated { font-size: 0.72rem; color: #aaa; }
+
+    /* ── 14-Day Grid ──────────────────────────── */
+    .cal-wrap {
+      background: #fff; border-radius: 14px; overflow: hidden;
+      border: 1px solid #eee;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+
+    /* ── Day Card ── */
+    .day-card {
+      border-right: 1px solid #f4f2ef;
+      border-bottom: 1px solid #f4f2ef;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .day-card:nth-child(7n) { border-right: none; }
+
+    .day-card .dc-header {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f0ece6;
+    }
+    .day-card .dc-header .dow {
+      font-size: 0.75rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .day-card .dc-header .date-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1a2e3a;
+      margin: 2px 0;
+    }
+    .day-card .dc-header .date-num.today { color: #b8956a; }
+    .day-card .dc-header .dc-weather {
+      font-size: 0.82rem;
+      color: #666;
+    }
+    .day-card .dc-header .dc-weather .wmo { font-size: 1.4rem; }
+    .day-card .dc-header .dc-weather .temp-hi { font-weight: 700; color: #1a2e3a; }
+
+    /* ── Metrics ── */
+    .dc-metric {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .dc-metric .m-label {
+      width: 22px;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+    .dc-metric .m-bar {
+      flex: 1;
+      height: 8px;
+      border-radius: 4px;
+      min-width: 4px;
+    }
+    .dc-metric .m-value {
+      width: 48px;
+      text-align: right;
+      font-weight: 600;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+    .dc-metric .m-value .unit { font-weight: 400; color: #aaa; font-size: 0.65rem; }
+    .dc-metric .m-value.calm     { color: #16a34a; }
+    .dc-metric .m-value.moderate { color: #ca8a04; }
+    .dc-metric .m-value.strong   { color: #ea580c; }
+    .dc-metric .m-value.gusty    { color: #dc2626; }
+
+    .bar-calm    { background: #86efac; }
+    .bar-moderate { background: #fde047; }
+    .bar-strong  { background: #fb923c; }
+    .bar-gusty   { background: #ef4444; }
+
+    .dc-cloud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .dc-cloud .cl-icon { font-size: 1rem; width: 22px; text-align: center; }
+    .dc-cloud .cl-label { color: #888; font-size: 0.72rem; }
+
+    .dc-rain {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .dc-rain .rn-icon { font-size: 0.9rem; width: 22px; text-align: center; }
+    .dc-rain .rn-amt { font-weight: 600; color: #2563eb; font-size: 0.82rem; }
+    .dc-rain .rn-none { color: #ccc; font-size: 0.72rem; }
+
+    /* ── Week split ── */
+    .cal-spacer {
+      grid-column: 1 / -1;
+      height: 0;
+      border-bottom: 2px solid #e0d8d0;
+    }
+
+    /* ── Legend ── */
+    .cal-legend {
+      display: flex; gap: 16px;
+      padding: 14px 24px;
+      border-top: 1px solid #eee;
+      font-size: 0.75rem; color: #888;
+      flex-wrap: wrap;
+    }
+    .cal-legend strong { color: #1a2e3a; margin-right: 4px; }
+    .cal-legend .wl-item { display: flex; align-items: center; gap: 6px; }
+    .cal-legend .wl-swatch { width: 20px; height: 8px; border-radius: 4px; display: inline-block; }
+    .cal-legend .wl-swatch.calm { background: #86efac; }
+    .cal-legend .wl-swatch.moderate { background: #fde047; }
+    .cal-legend .wl-swatch.strong { background: #fb923c; }
+    .cal-legend .wl-swatch.gusty { background: #ef4444; }
+
+    /* ── Mobile ── */
+    @media (max-width: 968px) {
+      .cal-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .cal-grid { grid-template-columns: 1fr; }
+      .container { padding: 16px 12px; }
+      nav { padding: 0 16px; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="./" class="nav-brand">The River <span>Whisperer</span></a>
+    <ul class="nav-links">
+      <li><a href="./">Home</a></li>
+      <li><a href="index.html#cruises">Cruises</a></li>
+      <li><a href="index.html#gallery">Gallery</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>🌤️ Kowie River — 14-Day Weather</h1>
+      <div class="sub">Daily summary: wind (km/h), overcast &amp; rain for cruise planning &mdash; see the <a href="schedule.html" style="color:#b8956a;">weekly booking schedule</a> for the best cruise times.</div>
+      <div class="page-actions">
+        <div class="legend">
+          <span class="legend-item"><span class="wl-swatch calm" style="width:12px;height:8px;"></span> Calm</span>
+          <span class="legend-item"><span class="wl-swatch moderate" style="width:12px;height:8px;"></span> Moderate</span>
+          <span class="legend-item"><span class="wl-swatch strong" style="width:12px;height:8px;"></span> Strong</span>
+          <span class="legend-item"><span class="wl-swatch gusty" style="width:12px;height:8px;"></span> Gusty &gt;35</span>
+          <span style="color:#ccc;">|</span>
+          <span>☀️ Clear</span>
+          <span>⛅ Partly</span>
+          <span>☁️ Overcast</span>
+          <span>🌧 Rain</span>
+        </div>
+        <button class="refresh-btn" id="refreshBtn">⟳ Refresh</button>
+        <span class="last-updated" id="lastUpdated"></span>
+      </div>
+    </div>
+
+    <div class="cal-wrap">
+      <div class="cal-grid" id="calGrid">
+        <!-- populated by JS -->
+      </div>
+      <div class="cal-legend">
+        <strong>Wind (km/h):</strong>
+        <span class="wl-item"><span class="wl-swatch calm"></span> Calm &lt;15</span>
+        <span class="wl-item"><span class="wl-swatch moderate"></span> Moderate 15–25</span>
+        <span class="wl-item"><span class="wl-swatch strong"></span> Strong 25–35</span>
+        <span class="wl-item"><span class="wl-swatch gusty"></span> Gusty &gt;35</span>
+        <span style="color:#ddd;">|</span>
+        <span>☁️ Cloud cover</span>
+        <span>🌧️ Rain total</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Helpers ──
+    function wmoIcon(code) {
+      if (code === 0) return '☀️';
+      if (code === 1) return '🌤';
+      if (code === 2) return '⛅';
+      if (code === 3) return '☁️';
+      if (code >= 45 && code <= 48) return '🌫️';
+      if (code >= 51 && code <= 57) return '🌦';
+      if (code >= 61 && code <= 67) return '🌧️';
+      if (code >= 71 && code <= 77) return '🌨️';
+      if (code >= 80 && code <= 86) return '🌦';
+      if (code >= 95) return '⛈️';
+      return '❓';
+    }
+
+    function cloudIcon(cover) {
+      if (cover <= 15) return '☀️';
+      if (cover <= 40) return '🌤';
+      if (cover <= 70) return '⛅';
+      return '☁️';
+    }
+
+    function cloudLabel(cover) {
+      if (cover <= 15) return 'Clear';
+      if (cover <= 40) return 'Few clouds';
+      if (cover <= 70) return 'Partly cloudy';
+      return 'Overcast';
+    }
+
+    function windClass(speed) {
+      const s = parseFloat(speed);
+      if (s <  15) return 'calm';
+      if (s <  25) return 'moderate';
+      if (s <  35) return 'strong';
+      return 'gusty';
+    }
+
+    function windBarWidth(speed) {
+      return Math.min(100, Math.round(parseFloat(speed) / 50 * 100));
+    }
+
+    const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+    // ── Render ──
+    function render(data, fetchedAt) {
+      const grid = document.getElementById('calGrid');
+      if (!data || !data.hourly) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:#888;">Weather data unavailable.</div>';
+        return;
+      }
+
+      const { hourly } = data;
+      const times = hourly.time;
+      const winds = hourly.wind_speed_10m;
+      const rains = hourly.precipitation;
+      const clouds = hourly.cloud_cover;
+      const temps = hourly.temperature_2m;
+      const codes = hourly.weather_code;
+
+      // Group hours by day
+      const days = [];
+      const seen = new Set();
+      for (let i = 0; i < times.length; i++) {
+        const dateStr = times[i].split('T')[0];
+        if (!seen.has(dateStr)) { seen.add(dateStr); days.push({ date: dateStr, hours: [] }); }
+      }
+      for (let i = 0; i < times.length; i++) {
+        const dateStr = times[i].split('T')[0];
+        const day = days.find(d => d.date === dateStr);
+        if (day) day.hours.push({
+          wind: parseFloat(winds[i]),
+          rain: parseFloat(rains[i]),
+          cloud: parseInt(clouds[i]),
+          temp: parseFloat(temps[i]),
+          code: parseInt(codes[i])
+        });
+      }
+
+      const fourteen = days.slice(0, 14);
+      const todayStr = new Date().toISOString().split('T')[0];
+
+      // Boating hours filter (06:00 – 21:00)
+      function boatingHours(hours) {
+        return hours.filter((_, i) => i >= 6 && i <= 21);
+      }
+
+      let html = '';
+
+      // ── Week 1 ──
+      for (let i = 0; i < Math.min(7, fourteen.length); i++) {
+        html += dayCard(fourteen[i], todayStr);
+      }
+      for (let i = fourteen.length; i < 7; i++) {
+        html += emptyCard();
+      }
+
+      // ── Week 2 ──
+      if (fourteen.length > 7) {
+        html += '<div class="cal-spacer"></div>';
+        for (let i = 7; i < fourteen.length; i++) {
+          html += dayCard(fourteen[i], todayStr);
+        }
+        for (let i = fourteen.length; i < 14; i++) {
+          html += emptyCard();
+        }
+      }
+
+      grid.innerHTML = html;
+      if (fetchedAt) document.getElementById('lastUpdated').textContent = 'Updated ' + new Date(fetchedAt).toLocaleString();
+    }
+
+    function dayCard(day, todayStr) {
+      const bh = day.hours.filter((_, i) => i >= 6 && i <= 21); // 06:00–21:00
+      const noonH = bh.length >= 2 ? bh[2] : bh[0] || day.hours.find(h => true);
+      const hi = Math.max(...day.hours.map(h => h.temp));
+      const lo = Math.min(...day.hours.map(h => h.temp));
+
+      // Wind: average of boating hours (rounded), classed
+      const avgWind = bh.length ? Math.round(bh.reduce((s, h) => s + h.wind, 0) / bh.length) : 0;
+      const wCls = windClass(avgWind);
+      const wBar = windBarWidth(avgWind);
+
+      // Peak wind (max during boating hours)
+      const peakWind = bh.length ? Math.max(...bh.map(h => h.wind)) : 0;
+
+      // Cloud: average boating hours cover
+      const avgCloud = bh.length ? Math.round(bh.reduce((s, h) => s + h.cloud, 0) / bh.length) : 0;
+
+      // Rain: total during boating hours
+      const totalRain = bh.length ? bh.reduce((s, h) => s + h.rain, 0) : 0;
+
+      const d = new Date(day.date + 'T12:00:00');
+      const isToday = day.date === todayStr;
+
+      return `
+        <div class="day-card">
+          <div class="dc-header">
+            <div class="dow">${DAYS[d.getDay()]}</div>
+            <div class="date-num ${isToday ? 'today' : ''}">${d.getDate()} ${DAYS[d.getDay()]}</div>
+            <div class="dc-weather">
+              <span class="wmo">${noonH ? wmoIcon(noonH.code) : '☀️'}</span>
+              <span class="temp-hi">${Math.round(hi)}°</span> / ${Math.round(lo)}°
+            </div>
+          </div>
+
+          <div class="dc-metric">
+            <span class="m-label">💨</span>
+            <div class="m-bar bar-${wCls}" style="width:${Math.max(4, wBar)}%"></div>
+            <span class="m-value ${wCls}">${avgWind}${peakWind > avgWind + 5 ? '–' + Math.round(peakWind) : ''} <span class="unit">km/h</span></span>
+          </div>
+
+          <div class="dc-cloud">
+            <span class="cl-icon">${cloudIcon(avgCloud)}</span>
+            <span class="cl-label">${cloudLabel(avgCloud)}</span>
+          </div>
+
+          <div class="dc-rain">
+            <span class="rn-icon">${totalRain > 0 ? '🌧️' : '☀️'}</span>
+            ${totalRain > 0 ? `<span class="rn-amt">${totalRain.toFixed(1)} mm</span>` : '<span class="rn-none">No rain</span>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function emptyCard() {
+      return `<div class="day-card" style="opacity:0.2;"><div class="dc-header"><div class="dow">—</div><div class="date-num"> </div><div class="dc-weather"></div></div></div>`;
+    }
+
+    // ── Fetch (direct from Open-Meteo; static hosting, no server) ──
+    const RW_WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-33.6&longitude=26.9&hourly=wind_speed_10m,precipitation,cloud_cover,temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=14&models=gfs_global';
+    async function loadWeather() {
+      try {
+        const res = await fetch(RW_WEATHER_URL);
+        const forecast = await res.json();
+        render(forecast, new Date().toISOString());
+      } catch { render(null, null); }
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', async () => {
+      document.getElementById('refreshBtn').textContent = '⟳ Refreshing...';
+      await loadWeather();
+      document.getElementById('refreshBtn').textContent = '⟳ Refresh';
+    });
+
+    loadWeather();
+
+  </script>
+</body>
+</html>

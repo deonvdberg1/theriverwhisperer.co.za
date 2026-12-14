@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cruise Schedule — Kowie River, Port Alfred | The River Whisperer</title>
+  <meta name="description" content="Available cruises and the best times to cruise the Kowie River in Port Alfred each week, chosen from the wind and rain forecast.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Raleway', sans-serif; background: #f4f2ef; color: #2c2c2c; min-height: 100vh; }
+    nav { background: #1a2e3a; color: #fcfaf7; padding: 0 28px; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #fcfaf7; text-decoration: none; }
+    .nav-brand span { color: #d4b08a; }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a { color: rgba(252,250,247,0.8); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: #fcfaf7; }
+    .nav-links a.active { color: #d4b08a; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 20px 60px; }
+
+    .page-header { margin-bottom: 22px; }
+    .page-header h1 { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: #1a2e3a; }
+    .page-header .sub { color: #888; font-size: 0.9rem; margin-top: 4px; max-width: 800px; }
+    .page-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+    .refresh-btn { background: none; border: 1px solid #ddd; border-radius: 6px; padding: 8px 16px; cursor: pointer; font-size: 0.8rem; color: #666; transition: all 0.2s; font-family: 'Raleway', sans-serif; }
+    .refresh-btn:hover { border-color: #b8956a; color: #b8956a; }
+    .last-updated { font-size: 0.72rem; color: #aaa; }
+
+    /* ── Section heading ── */
+    .sec-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: #1a2e3a; margin: 4px 0 2px; }
+    .sec-sub { color: #999; font-size: 0.82rem; margin-bottom: 14px; }
+
+    /* ── Best times to cruise (per week) ── */
+    .besttimes { background: linear-gradient(135deg,#1a2e3a 0%,#25404f 100%); border-radius: 14px; padding: 24px 26px; color: #fcfaf7; margin-bottom: 30px; }
+    .besttimes h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 4px; }
+    .besttimes .bt-sub { color: rgba(252,250,247,0.65); font-size: 0.84rem; margin-bottom: 18px; }
+    .bt-weeks { display: grid; gap: 14px; }
+    .bt-week { background: rgba(255,255,255,0.06); border: 1px solid rgba(212,176,138,0.28); border-radius: 11px; overflow: hidden; }
+    .bt-wtitle { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 10px 16px; background: rgba(212,176,138,0.14); font-weight: 700; font-size: 0.92rem; }
+    .bt-wtitle .bt-range { font-weight: 400; color: rgba(252,250,247,0.6); font-size: 0.78rem; }
+    .bt-list { list-style: none; }
+    .bt-item { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 16px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.85rem; }
+    .bt-when { width: 155px; font-weight: 600; color: #fcfaf7; }
+    .bt-slot { flex: 1; min-width: 150px; color: rgba(252,250,247,0.88); }
+    .bt-meta { color: rgba(252,250,247,0.62); font-size: 0.78rem; white-space: nowrap; }
+    .bt-none { padding: 12px 16px; color: rgba(252,250,247,0.6); font-size: 0.83rem; font-style: italic; }
+
+    /* ── Availability matrix ── */
+    .avail-wrap { background: #fff; border: 1px solid #eee; border-radius: 14px; padding: 10px; overflow-x: auto; margin-bottom: 30px; }
+    .avail-table { display: grid; grid-template-columns: 118px repeat(7, minmax(92px, 1fr)); gap: 7px; min-width: 780px; }
+    .avail-head { font-weight: 700; color: #1a2e3a; font-size: 0.8rem; text-align: center; padding: 6px 2px; }
+    .avail-head .ah-date { display: block; color: #aaa; font-weight: 400; font-size: 0.7rem; }
+    .avail-head.today { color: #b8956a; }
+    .avail-corner { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; color: #bbb; text-align: left; }
+    .avail-rowlab { display: flex; flex-direction: column; justify-content: center; font-weight: 600; color: #1a2e3a; font-size: 0.78rem; padding-left: 4px; }
+    .avail-rowlab .rl-time { color: #aaa; font-weight: 400; font-size: 0.7rem; }
+    .avail-cell { border: 1px solid #eee; border-radius: 9px; min-height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 7px 5px; text-align: center; }
+    .avail-cell .rt { font-size: 0.63rem; font-weight: 700; letter-spacing: .3px; padding: 2px 8px; border-radius: 20px; }
+    .avail-cell .am { font-size: 0.67rem; color: #777; white-space: nowrap; }
+    .avail-cell .st { font-size: 0.68rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #94a3b8; }
+    .avail-cell.open { background: #f6fdf9; }
+    .avail-cell.best { border-color: #d4b08a; box-shadow: 0 0 0 1.5px #d4b08a inset; }
+    .avail-cell.booked { background: #f3f1ee; border-style: dashed; }
+    .avail-cell.past { background: #fafafa; opacity: .5; }
+    .avail-cell .book { font-size: 0.66rem; font-weight: 700; color: #b8956a; text-decoration: none; }
+    .avail-cell .book:hover { color: #8a6a44; }
+    .r-excellent { background: #dcfce7; color: #15803d; }
+    .r-good      { background: #ecfdf5; color: #0f766e; }
+    .r-fair      { background: #fef3c7; color: #b45309; }
+    .r-poor      { background: #ffedd5; color: #c2410c; }
+    .r-nogo      { background: #fee2e2; color: #b91c1c; }
+    .avail-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.74rem; color: #888; padding: 4px 6px 2px; }
+    .avail-legend span { display: flex; align-items: center; gap: 6px; }
+    .avail-legend .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid #ddd; }
+
+    /* ── Detail (collapsible) ── */
+    .detail { margin-top: 4px; }
+    .detail > summary { cursor: pointer; font-size: 0.82rem; color: #b8956a; font-weight: 600; padding: 8px 2px; list-style: none; }
+    .detail > summary::-webkit-details-marker { display: none; }
+    .detail > summary::before { content: '\25B8 '; }
+    .detail[open] > summary::before { content: '\25BE '; }
+
+    .week-block { margin-bottom: 30px; }
+    .week-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 0 4px 10px; border-bottom: 2px solid #e6dfd6; margin-bottom: 14px; }
+    .week-head h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #1a2e3a; }
+    .week-range { font-size: 0.82rem; color: #999; }
+    .week-best { font-size: 0.8rem; color: #7a5c34; background: #fdf6ec; border: 1px solid #f0e2cc; padding: 5px 12px; border-radius: 20px; }
+    .week-best strong { color: #b8956a; }
+
+    /* ── Day row ── */
+    .day-row { display: grid; grid-template-columns: 158px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f0ece6; }
+    .day-row:last-child { border-bottom: none; }
+    .day-row.today { background: #fbf7f1; border-radius: 10px; padding: 12px 10px; margin: 0 -10px; }
+    .day-row.past { opacity: 0.5; }
+    .day-label { display: flex; flex-direction: column; gap: 2px; justify-content: center; }
+    .day-label .dow { font-size: 1.02rem; font-weight: 700; color: #1a2e3a; font-family: 'Playfair Display', serif; }
+    .day-label .dow .today-tag { font-family: 'Raleway', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff; background: #b8956a; border-radius: 4px; padding: 2px 6px; margin-left: 6px; vertical-align: middle; }
+    .day-label .d-date { font-size: 0.8rem; color: #999; }
+    .day-label .d-wx { font-size: 0.84rem; color: #666; margin-top: 3px; }
+    .day-label .d-best { font-size: 0.68rem; color: #b8956a; font-weight: 600; margin-top: 4px; letter-spacing: .3px; }
+
+    .slots { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .slot { border: 1px solid #eee; border-radius: 10px; padding: 10px 11px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+    .slot.best { border-color: #d4b08a; box-shadow: 0 0 0 1px #d4b08a inset; }
+    .slot.booked { background: #faf7f2; }
+    .slot-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .slot-name { font-size: 0.82rem; font-weight: 600; color: #1a2e3a; }
+    .slot-name .slot-time { font-weight: 400; color: #aaa; font-size: 0.72rem; }
+    .rate { font-size: 0.63rem; font-weight: 700; letter-spacing: .4px; padding: 3px 8px; border-radius: 20px; white-space: nowrap; }
+    .slot-metrics { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.72rem; color: #666; }
+    .slot-metrics .mt { white-space: nowrap; }
+    .wind-calm { color: #16a34a; font-weight: 600; }
+    .wind-moderate { color: #ca8a04; font-weight: 600; }
+    .wind-strong { color: #ea580c; font-weight: 600; }
+    .wind-gusty { color: #dc2626; font-weight: 600; }
+    .slot-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+    .slot-note { font-size: 0.68rem; color: #b0873f; }
+    .slot-book { font-size: 0.74rem; font-weight: 700; color: #b8956a; text-decoration: none; white-space: nowrap; }
+    .slot-book:hover { color: #8a6a44; }
+    .booked-tag { font-size: 0.68rem; font-weight: 700; color: #94a3b8; letter-spacing: .5px; text-transform: uppercase; }
+
+    /* ── Legend ── */
+    .legend-box { background: #fff; border: 1px solid #eee; border-radius: 14px; padding: 20px 24px; margin-top: 10px; }
+    .legend-box h3 { font-family: 'Playfair Display', serif; color: #1a2e3a; font-size: 1.05rem; margin-bottom: 10px; }
+    .legend-box .lg-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: #777; margin-bottom: 8px; align-items: center; }
+    .legend-box .sw { width: 16px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+    .legend-box p { font-size: 0.78rem; color: #999; line-height: 1.6; margin-top: 6px; }
+    .state { text-align: center; padding: 70px 20px; color: #888; }
+
+    @media (max-width: 820px) {
+      .day-row { grid-template-columns: 1fr; gap: 8px; }
+      .day-label { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+      .bt-when { width: auto; }
+    }
+    @media (max-width: 620px) {
+      .slots { grid-template-columns: 1fr; }
+      .container { padding: 16px 12px 50px; }
+      nav { padding: 0 14px; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 0.68rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="./" class="nav-brand">The River <span>Whisperer</span></a>
+    <ul class="nav-links">
+      <li><a href="./">Home</a></li>
+      <li><a href="index.html#cruises">Cruises</a></li>
+      <li><a href="calendar.html">Weather</a></li>
+      <li><a href="schedule.html" class="active">Schedule</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>&#128675; Kowie River Cruise Schedule</h1>
+      <div class="sub">Port Alfred, Eastern Cape &mdash; available cruises for the week, with the best times to head out chosen from the wind and rain forecast.</div>
+      <div class="page-actions">
+        <button class="refresh-btn" id="refreshBtn">&#8635; Refresh forecast</button>
+        <span class="last-updated" id="lastUpdated"></span>
+      </div>
+    </div>
+
+    <div id="besttimes"></div>
+
+    <div class="sec-title">&#128197; Available cruises this week</div>
+    <div class="sec-sub">Each cruise slot for the week &mdash; green means available, dashed means already booked.</div>
+    <div id="avail"><div class="state">Loading availability&hellip;</div></div>
+
+    <div class="legend-box">
+      <h3>How we choose the best times</h3>
+      <div class="lg-row">
+        <span><span class="sw" style="background:#86efac;"></span>Wind calm &lt;15 km/h</span>
+        <span><span class="sw" style="background:#fde047;"></span>Moderate 15&ndash;25</span>
+        <span><span class="sw" style="background:#fb923c;"></span>Strong 25&ndash;35</span>
+        <span><span class="sw" style="background:#ef4444;"></span>Gusty &gt;35</span>
+      </div>
+      <div class="lg-row">
+        <span class="rt r-excellent" style="padding:3px 8px;border-radius:20px;font-size:0.63rem;font-weight:700;">Excellent</span>
+        <span class="rt r-good" style="padding:3px 8px;border-radius:20px;font-size:0.63rem;font-weight:700;">Good</span>
+        <span class="rt r-fair" style="padding:3px 8px;border-radius:20px;font-size:0.63rem;font-weight:700;">Fair</span>
+        <span class="rt r-poor" style="padding:3px 8px;border-radius:20px;font-size:0.63rem;font-weight:700;">Poor</span>
+        <span class="rt r-nogo" style="padding:3px 8px;border-radius:20px;font-size:0.63rem;font-weight:700;">No-go</span>
+      </div>
+      <p><strong>Wind</strong> is the deciding factor &mdash; calm water makes for the smoothest, most relaxed cruise. <strong>Rain</strong> during the slot lowers the score sharply (anything over ~2&nbsp;mm is a wash-out). <strong>Cloud</strong> only counts lightly, since an overcast sky still cruises well.</p>
+    </div>
+  </div>
+
+  <script>
+    // ── Cruise slots (match /api/bookings timeSlot ids) ──
+    var SLOTS = [
+      { id: 'morning',   label: 'Good Morning Kowie',    short: 'Morning',   time: '09:00', icon: '\uD83C\uDF05', h0: 9,  h1: 10 },
+      { id: 'afternoon', label: 'Afternoon Exploration',  short: 'Afternoon', time: '13:30', icon: '\u26F5',      h0: 13, h1: 14 },
+      { id: 'sunset',    label: 'Sunset Passage',         short: 'Sunset',    time: '16:30', icon: '\uD83C\uDF07', h0: 16, h1: 17 }
+    ];
+    var DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var WHATSAPP = '27637321679';
+
+    // ── Helpers ──
+    function wmoIcon(code) {
+      if (code === 0) return '\u2600\uFE0F';
+      if (code === 1) return '\uD83C\uDF24';
+      if (code === 2) return '\u26C5';
+      if (code === 3) return '\u2601\uFE0F';
+      if (code >= 45 && code <= 48) return '\uD83C\uDF2B\uFE0F';
+      if (code >= 51 && code <= 57) return '\uD83C\uDF26';
+      if (code >= 61 && code <= 67) return '\uD83C\uDF27\uFE0F';
+      if (code >= 71 && code <= 77) return '\uD83C\uDF28\uFE0F';
+      if (code >= 80 && code <= 86) return '\uD83C\uDF26';
+      if (code >= 95) return '\u26C8\uFE0F';
+      return '\u2600\uFE0F';
+    }
+    function windClass(s) { if (s < 15) return 'calm'; if (s < 25) return 'moderate'; if (s < 35) return 'strong'; return 'gusty'; }
+    function avg(a) { return a.length ? a.reduce(function(s,x){return s+x;},0)/a.length : 0; }
+    function sum(a) { return a.reduce(function(s,x){return s+x;},0); }
+    function pad(n){ return String(n).padStart(2,'0'); }
+    function keyOf(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+    function mondayOf(d){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); var diff = (x.getDay()+6)%7; x.setDate(x.getDate()-diff); return x; }
+    function fmtShort(d){ return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+    function fmtLong(d){ return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+
+    // ── Suitability score for one slot ──
+    function scoreSlot(hours) {
+      if (!hours.length) return null;
+      var windAvg = avg(hours.map(function(h){return h.wind;}));
+      var windMax = Math.max.apply(null, hours.map(function(h){return h.wind;}));
+      var rain    = sum(hours.map(function(h){return h.rain;}));
+      var cloud   = avg(hours.map(function(h){return h.cloud;}));
+      var temp    = avg(hours.map(function(h){return h.temp;}));
+      var codeMax = Math.max.apply(null, hours.map(function(h){return h.code;}));
+
+      var reasons = [];
+      var score = 100;
+
+      if (windAvg > 12) score -= Math.min(65, (windAvg - 12) * 3.5);
+      if (windMax > 22) score -= Math.min(25, (windMax - 22) * 2);
+      if (windAvg >= 25) reasons.push('strong wind');
+      else if (windMax >= 30) reasons.push('gusty spells');
+
+      if (rain > 0.2) score -= Math.min(70, rain * 30);
+      if (rain >= 0.5) reasons.push(rain >= 2 ? 'heavy rain' : 'showers');
+
+      if (cloud > 85) score -= 8; else if (cloud > 60) score -= 3;
+      if (temp < 12) score -= 6; else if (temp > 34) score -= 6;
+      if (codeMax >= 95) { score = Math.min(score, 5); reasons.push('thunderstorm risk'); }
+
+      score = Math.max(0, Math.min(100, Math.round(score)));
+
+      var rate;
+      if (score >= 78) rate = { key:'excellent', label:'Excellent' };
+      else if (score >= 58) rate = { key:'good', label:'Good' };
+      else if (score >= 38) rate = { key:'fair', label:'Fair' };
+      else if (score >= 18) rate = { key:'poor', label:'Poor' };
+      else rate = { key:'nogo', label:'No-go' };
+
+      return {
+        score: score, rate: rate, reasons: reasons,
+        windAvg: Math.round(windAvg), windMax: Math.round(windMax),
+        rain: rain, cloud: Math.round(cloud), temp: Math.round(temp)
+      };
+    }
+
+    // ── Build the schedule ──
+    function buildSchedule(hourly) {
+      var times = hourly.time, winds = hourly.wind_speed_10m, rains = hourly.precipitation,
+          clouds = hourly.cloud_cover, temps = hourly.temperature_2m, codes = hourly.weather_code;
+
+      var byDate = {};
+      for (var i = 0; i < times.length; i++) {
+        var date = times[i].slice(0, 10);
+        var hr = parseInt(times[i].slice(11, 13), 10);
+        (byDate[date] = byDate[date] || {})[hr] = {
+          wind: parseFloat(winds[i]), rain: parseFloat(rains[i]),
+          cloud: parseInt(clouds[i], 10), temp: parseFloat(temps[i]), code: parseInt(codes[i], 10)
+        };
+      }
+
+      var today = new Date(); var todayKey = keyOf(today);
+      var nowHour = today.getHours();
+
+      var dates = Object.keys(byDate).sort();
+      var schedule = [];
+
+      dates.forEach(function(date) {
+        var hourMap = byDate[date];
+        var d = new Date(date + 'T12:00:00');
+        var slots = [];
+        var dayHi = -Infinity, dayLo = Infinity;
+        Object.keys(hourMap).forEach(function(hh){
+          dayHi = Math.max(dayHi, hourMap[hh].temp);
+          dayLo = Math.min(dayLo, hourMap[hh].temp);
+        });
+
+        SLOTS.forEach(function(slot) {
+          var hours = [];
+          for (var h = slot.h0; h <= slot.h1; h++) if (hourMap[h]) hours.push(hourMap[h]);
+          var s = scoreSlot(hours);
+          var isPast = (date === todayKey && slot.h0 <= nowHour);
+          slots.push({ slot: slot, score: s, isPast: isPast });
+        });
+
+        var best = null;
+        slots.forEach(function(x){
+          if (x.isPast || !x.score) return;
+          if (!best || x.score.score > best.score.score) best = x;
+        });
+
+        var noonH = hourMap[12] || hourMap[9] || Object.values(hourMap)[0];
+
+        schedule.push({
+          date: date, d: d, hourMap: hourMap, slots: slots,
+          isToday: date === todayKey, isPast: date < todayKey,
+          hi: Math.round(dayHi), lo: Math.round(dayLo),
+          code: noonH ? noonH.code : 0,
+          best: best
+        });
+      });
+
+      return { schedule: schedule, todayKey: todayKey };
+    }
+
+    // ── Availability matrix for one week ──
+    function availMatrix(days, mon, bookedKeys) {
+      var byDow = {};
+      days.forEach(function(day){ byDow[(day.d.getDay()+6)%7] = day; });
+      var todayKey = keyOf(new Date());
+      var html = '<div class="avail-table">';
+
+      // Header
+      html += '<div class="avail-head avail-corner">Cruise</div>';
+      for (var c = 0; c < 7; c++) {
+        var dd = new Date(mon); dd.setDate(dd.getDate()+c);
+        var isToday = keyOf(dd) === todayKey;
+        html += '<div class="avail-head' + (isToday ? ' today' : '') + '">' + DAYS[dd.getDay()]
+          + '<span class="ah-date">' + dd.getDate() + ' ' + MONTHS[dd.getMonth()] + '</span></div>';
+      }
+
+      // Slot rows
+      SLOTS.forEach(function(slot) {
+        html += '<div class="avail-rowlab">' + slot.icon + ' ' + slot.short + '<span class="rl-time">' + slot.time + '</span></div>';
+        for (var c = 0; c < 7; c++) {
+          html += availCell(byDow[c], slot, bookedKeys);
+        }
+      });
+
+      html += '</div>';
+      return html;
+    }
+
+    function availCell(day, slot, bookedKeys) {
+      if (!day) return '<div class="avail-cell past"></div>';
+      var x = day.slots.filter(function(s){ return s.slot.id === slot.id; })[0];
+      if (!x || !x.score) return '<div class="avail-cell past"><span class="st">No data</span></div>';
+
+      var booked = bookedKeys[day.date + '|' + slot.id];
+      var isBest = day.best && day.best.slot.id === slot.id && !day.isPast;
+
+      if (day.isPast || x.isPast) {
+        return '<div class="avail-cell past"><span class="st">Passed</span></div>';
+      }
+      if (booked) {
+        return '<div class="avail-cell booked"><span class="st">Booked</span></div>';
+      }
+
+      var href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(
+        'Hi, I would like to book the ' + slot.label + ' cruise on ' + fmtLong(day.d) + ' at ' + slot.time + '.');
+
+      return '<div class="avail-cell open' + (isBest ? ' best' : '') + '">'
+        + '<span class="rt r-' + x.score.rate.key + '">' + x.score.rate.label + '</span>'
+        + '<span class="am">\uD83D\uDCA8 ' + x.score.windAvg + ' \u00B7 \uD83C\uDF27 ' + x.score.rain.toFixed(1) + '</span>'
+        + '<a class="book" href="' + href + '" target="_blank" rel="noopener">Book \u2192</a>'
+      + '</div>';
+    }
+
+    // ── Render ──
+    function render(forecast, fetchedAt, bookedKeys) {
+      var availEl = document.getElementById('avail');
+      var btEl = document.getElementById('besttimes');
+      if (!forecast || !forecast.hourly) {
+        availEl.innerHTML = '<div class="state">Weather data is unavailable right now. Try refreshing.</div>';
+        btEl.innerHTML = '';
+        return;
+      }
+
+      var built = buildSchedule(forecast.hourly);
+      var schedule = built.schedule;
+
+      var weeks = {};
+      schedule.forEach(function(day) {
+        var mk = keyOf(mondayOf(day.d));
+        (weeks[mk] = weeks[mk] || []).push(day);
+      });
+      var weekKeys = Object.keys(weeks).sort();
+
+      var thisMonday = keyOf(mondayOf(new Date()));
+      var nmDate = mondayOf(new Date()); nmDate.setDate(nmDate.getDate()+7);
+      var nextMonday = keyOf(nmDate);
+
+      function weekTitle(mk) {
+        return (mk === thisMonday) ? 'This week' : (mk === nextMonday) ? 'Next week' : 'Week of ' + fmtShort(new Date(mk + 'T12:00:00'));
+      }
+
+      // ── Best times to cruise (per week) ──
+      var btHtml = '';
+      weekKeys.forEach(function(mk) {
+        var days = weeks[mk];
+        var mon = new Date(mk + 'T12:00:00');
+        var sun = new Date(mon); sun.setDate(sun.getDate()+6);
+        var range = mon.getDate() + ' ' + MONTHS[mon.getMonth()] + ' \u2013 ' + sun.getDate() + ' ' + MONTHS[sun.getMonth()];
+
+        var recs = [];
+        days.forEach(function(day){
+          day.slots.forEach(function(x){
+            if (x.isPast || day.isPast || !x.score) return;
+            if (x.score.rate.key === 'excellent' || x.score.rate.key === 'good') recs.push({ day: day, x: x });
+          });
+        });
+        recs.sort(function(a,b){
+          if (a.day.date !== b.day.date) return a.day.date < b.day.date ? -1 : 1;
+          return a.x.slot.h0 - b.x.slot.h0;
+        });
+        var shown = recs.slice(0, 6);
+
+        var items = shown.length ? shown.map(function(p){
+          return '<li class="bt-item">'
+            + '<span class="bt-when">' + fmtShort(p.day.d) + ' &middot; ' + p.x.slot.time + '</span>'
+            + '<span class="bt-slot">' + p.x.slot.icon + ' ' + p.x.slot.label + '</span>'
+            + '<span class="rate r-' + p.x.score.rate.key + '" style="padding:3px 8px;border-radius:20px;">' + p.x.score.rate.label + '</span>'
+            + '<span class="bt-meta">\uD83D\uDCA8 ' + p.x.score.windAvg + ' km/h &middot; \uD83C\uDF27 ' + p.x.score.rain.toFixed(1) + ' mm</span>'
+          + '</li>';
+        }).join('') : '<li class="bt-none">No ideal wind &amp; rain windows this week &mdash; message us and we will watch the weather for you.</li>';
+
+        btHtml += '<div class="bt-week">'
+          + '<div class="bt-wtitle"><span>' + weekTitle(mk) + '</span><span class="bt-range">' + range + (recs.length > shown.length ? ' &middot; +' + (recs.length - shown.length) + ' more' : '') + '</span></div>'
+          + '<ul class="bt-list">' + items + '</ul>'
+        + '</div>';
+      });
+
+      btEl.innerHTML = '<div class="besttimes">'
+        + '<h2>\uD83D\uDEA2 Best times to cruise</h2>'
+        + '<div class="bt-sub">Week by week, chosen from the wind and rain forecast. Only Good and Excellent windows are listed.</div>'
+        + '<div class="bt-weeks">' + btHtml + '</div>'
+      + '</div>';
+
+      // ── Availability matrices ──
+      var avHtml = '';
+      weekKeys.forEach(function(mk) {
+        var days = weeks[mk];
+        var mon = new Date(mk + 'T12:00:00');
+        var sun = new Date(mon); sun.setDate(sun.getDate()+6);
+
+        // count available = future, not booked
+        var openCount = 0, totalCount = 0;
+        days.forEach(function(day){
+          day.slots.forEach(function(x){
+            if (day.isPast || x.isPast) return;
+            totalCount++;
+            if (!bookedKeys[day.date + '|' + x.slot.id]) openCount++;
+          });
+        });
+
+        avHtml += '<section class="week-block">'
+          + '<div class="week-head">'
+          +   '<div><h2>' + weekTitle(mk) + '</h2><div class="week-range">' + fmtLong(mon) + ' &ndash; ' + fmtLong(sun) + '</div></div>'
+          +   '<div class="week-best">' + openCount + ' of ' + totalCount + ' cruise slots available</div>'
+          + '</div>'
+          + '<div class="avail-wrap">' + availMatrix(days, mon, bookedKeys)
+          +   '<div class="avail-legend">'
+          +     '<span><span class="dot" style="background:#f6fdf9;"></span>Available</span>'
+          +     '<span><span class="dot" style="background:#f3f1ee;border-style:dashed;"></span>Booked</span>'
+          +     '<span><span class="dot" style="background:#fafafa;"></span>Passed</span>'
+          +     '<span><span class="dot" style="border-color:#d4b08a;box-shadow:0 0 0 1.5px #d4b08a inset;"></span>Best time that day</span>'
+          +   '</div>'
+          + '</div>'
+          + '<details class="detail"><summary>Day-by-day detail (wind, rain &amp; cloud)</summary>'
+          +   days.map(function(day){ return dayRow(day, bookedKeys); }).join('')
+          + '</details>'
+        + '</section>';
+      });
+
+      availEl.innerHTML = avHtml;
+      if (fetchedAt) document.getElementById('lastUpdated').textContent = 'Forecast updated ' + new Date(fetchedAt).toLocaleString();
+    }
+
+    function dayRow(day, bookedKeys) {
+      var cls = 'day-row' + (day.isToday ? ' today' : '') + (day.isPast ? ' past' : '');
+      var bestLabel;
+      if (day.best && !day.isPast) bestLabel = 'Best: ' + day.best.slot.short.toLowerCase() + ' \u00B7 ' + day.best.slot.time;
+      else if (day.isPast) bestLabel = 'Passed';
+      else if (day.isToday) bestLabel = 'Today \u2013 slots passed';
+      else bestLabel = 'No good window';
+
+      var label = '<div class="day-label">'
+        + '<div class="dow">' + DAYS[day.d.getDay()] + (day.isToday ? '<span class="today-tag">Today</span>' : '') + '</div>'
+        + '<div class="d-date">' + day.d.getDate() + ' ' + MONTHS[day.d.getMonth()] + '</div>'
+        + '<div class="d-wx">' + wmoIcon(day.code) + ' ' + day.hi + '\u00B0 / ' + day.lo + '\u00B0</div>'
+        + '<div class="d-best">' + bestLabel + '</div>'
+      + '</div>';
+
+      var slots = '<div class="slots">' + day.slots.map(function(x){
+        var s = x.score;
+        var booked = bookedKeys[day.date + '|' + x.slot.id];
+        var isBest = day.best && day.best.slot.id === x.slot.id && !day.isPast;
+        if (!s) return '<div class="slot"><div class="slot-top"><span class="slot-name">' + x.slot.icon + ' ' + x.slot.short + '</span></div><div class="slot-metrics">No data</div></div>';
+
+        var wc = windClass(s.windAvg);
+        var note = s.reasons.length ? s.reasons.join(', ') : '';
+        var bookHref = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(
+          'Hi, I would like to book the ' + x.slot.label + ' cruise on ' + fmtLong(day.d) + ' at ' + x.slot.time + '.');
+
+        var right;
+        if (booked) right = '<span class="booked-tag">Booked</span>';
+        else if (x.isPast || day.isPast) right = '<span class="booked-tag">Passed</span>';
+        else right = '<a class="slot-book" href="' + bookHref + '" target="_blank" rel="noopener">Book \u2192</a>';
+
+        return '<div class="slot' + (isBest ? ' best' : '') + (booked ? ' booked' : '') + '">'
+          + '<div class="slot-top">'
+          +   '<span class="slot-name">' + x.slot.icon + ' ' + x.slot.short + ' <span class="slot-time">' + x.slot.time + '</span></span>'
+          +   '<span class="rate r-' + s.rate.key + '">' + s.rate.label + '</span>'
+          + '</div>'
+          + '<div class="slot-metrics">'
+          +   '<span class="mt wind-' + wc + '">\uD83D\uDCA8 ' + s.windAvg + (s.windMax > s.windAvg + 4 ? '\u2013' + s.windMax : '') + ' km/h</span>'
+          +   '<span class="mt">\u2601\uFE0F ' + s.cloud + '%</span>'
+          +   '<span class="mt">\uD83C\uDF27 ' + s.rain.toFixed(1) + ' mm</span>'
+          + '</div>'
+          + '<div class="slot-foot">'
+          +   '<span class="slot-note">' + note + '</span>' + right
+          + '</div>'
+        + '</div>';
+      }).join('') + '</div>';
+
+      return '<div class="' + cls + '">' + label + slots + '</div>';
+    }
+
+    // ── Data loading ──
+    var RW_WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-33.6&longitude=26.9&hourly=wind_speed_10m,precipitation,cloud_cover,temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=14&models=gfs_global';
+    // Static hosting: no booking server, so no slots are marked as booked.
+    function loadBookedKeys() {
+      return Promise.resolve({});
+    }
+
+    function loadAll(refresh) {
+      // Weather fetched directly from Open-Meteo (same query the old server used).
+      var weatherReq = fetch(RW_WEATHER_URL).then(function(r){ return r.json(); });
+      return Promise.all([ weatherReq, loadBookedKeys() ])
+        .then(function(res){ render(res[0], new Date().toISOString(), res[1]); })
+        .catch(function(){ render(null, null, {}); });
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', function(){
+      this.textContent = '\u27F3 Refreshing\u2026';
+      var btn = this;
+      loadAll(true).finally(function(){ btn.innerHTML = '&#8635; Refresh forecast'; });
+    });
+
+    loadAll(false);
+
+  </script>
+</body>
+</html>
